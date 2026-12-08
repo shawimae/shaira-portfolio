@@ -1,0 +1,64 @@
+:root[data-style="coquette"] {
+  --bg: #231920;
+  --panel: #2d2229;
+  --surface: #2a1e26;
+  --section-bg: #2b2028;
+  --inset: #271c25;
+  --raised: #392b35;
+  --ink: #f8eef0;
+  --muted: #d0bcc6;
+  --line: #56414d;
+  --control-line: #927385;
+  --aqua: #efb6ce;
+  --pink: #e8c8a8;
+  --violet: #d9b9d9;
+  --on-accent: #281920;
+  --accent-hover: #ffd5e4;
+  --aqua-wash: #392535;
+  --pink-wash: #40292e;
+  --editorial-serif: Georgia, 'Times New Roman', serif;
+}
+
+:root[data-style="coquette"][data-theme="light"] {
+  --bg: #fcf7f3;
+  --panel: #fffdfb;
+  --surface: #f7efeb;
+  --section-bg: #f8eeed;
+  --inset: #f5eceb;
+  --raised: #efe1e3;
+  --ink: #38252e;
+  --muted: #68545f;
+  --line: #e2ced5;
+  --control-line: #b78d9f;
+  --aqua: #843451;
+  --pink: #8e4f39;
+  --violet: #77506f;
+  --on-accent: #fff8fb;
+  --accent-hover: #692740;
+  --aqua-wash: #f6e4eb;
+  --pink-wash: #f3e6dc;
+}
+
+[data-style="coquette"] :is(h1, h2, .monogram) {
+  font-family: var(--editorial-serif);
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+
+[data-style="coquette"] .monogram { letter-spacing: -.085em; }
+[data-style="coquette"] .hero h1 { font-size: clamp(2rem, 4.7vw, 4.8rem); line-height: 1.05; }
+[data-style="coquette"] :is(.hero h1, .section-title h2) .gradient-text { font-style: italic; }
+[data-style="coquette"] .hero::before { background-size: 72px 72px; opacity: .38; }
+[data-style="coquette"] .hero-portrait:not(.has-portrait) { border-color: var(--control-line); box-shadow: 0 22px 56px #25121926; }
+[data-style="coquette"] .hero-portrait:not(.has-portrait) img { filter: saturate(.68); }
+[data-style="coquette"] .float-label { border-radius: 999px; }
+[data-style="coquette"] .hero-marquee .marquee-set span { font: italic 400 clamp(1.35rem, 2.8vw, 2.5rem)/1.1 var(--editorial-serif); text-transform: none; letter-spacing: -.025em; }
+[data-style="coquette"] .hero-marquee .marquee-set span:nth-child(even) { -webkit-text-stroke: 0; -webkit-text-fill-color: currentColor; }
+
+@media (max-width: 740px) {
+  [data-style="coquette"] .hero h1 { font-size: clamp(1.78rem, 7.9vw, 4.2rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-style="coquette"] .hero-marquee .marquee-set span { font-size: clamp(.9rem, 2.4vw, 1.5rem); }
+}

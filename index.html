@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090E15" />
+  <script>
+    const requestedStyle = new URLSearchParams(location.search).get('style')
+    const style = ['coquette', 'butter-pink'].includes(requestedStyle) ? requestedStyle : ''
+    if (style) document.documentElement.dataset.style = style
+    let theme = style ? 'light' : 'dark'
+    try {
+      const savedTheme = localStorage.getItem(style ? `portfolio-${style}-theme` : 'portfolio-theme')
+      if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme
+    } catch {
+      // The theme toggle also works when browser storage is unavailable.
+    }
+    document.documentElement.dataset.theme = theme
+    const themeColors = {
+      '': { light: '#F5F8F9', dark: '#090E15' },
+      coquette: { light: '#FCF7F3', dark: '#231920' },
+      'butter-pink': { light: '#FFF9E8', dark: '#25181F' },
+    }
+    document.querySelector('meta[name="theme-color"]').content = themeColors[style][theme]
+  </script>
+  <title>Shaira Mae S. Umayam | Web Developer, UI/UX Designer &amp; Digital Professional</title>
+  <meta name="description" content="Explore the portfolio of Shaira Mae S. Umayam, an IT and Business Analytics professional specializing in web development, UI/UX design, e-commerce, and digital creativity." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shaira Mae S. Umayam | Web Developer, UI/UX Designer &amp; Digital Professional" />
+  <meta property="og:description" content="Explore the portfolio of Shaira Mae S. Umayam, an IT and Business Analytics professional specializing in web development, UI/UX design, e-commerce, and digital creativity." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <noscript>This interactive portfolio requires JavaScript. You can reach Shaira at <a href="mailto:umayamshairamae.s@gmail.com">umayamshairamae.s@gmail.com</a>.</noscript>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
