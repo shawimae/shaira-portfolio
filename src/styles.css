@@ -403,6 +403,10 @@ section:focus { outline: none; }
   color: var(--tool-accent);
   background: color-mix(in srgb, var(--tool-accent) 13%, var(--surface));
 }
+.tool-icon.has-brand-icon {
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  background: #fff;
+}
 @media (hover: hover) {
   .tool-grid li:hover { border-color: var(--tool-accent); background: color-mix(in srgb, var(--tool-accent) 7%, var(--panel)); }
 }

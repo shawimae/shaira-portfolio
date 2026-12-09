@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowDown, ArrowUp, ArrowUpRight, Asterisk, Award, ChartNoAxesCombined, ChevronDown, Code2, Database, Download, GitBranch, Globe2, GraduationCap, HeartHandshake, Image, Layers3, Linkedin, Mail, Menu, MessageSquareQuote, Moon, ShoppingBag, Sparkles, Sun, X, type LucideIcon } from 'lucide-react'
-import { siBootstrap, siCanva, siClaude, siCss, siFigma, siGithub, siGooglegemini, siHtml5, siJavascript, siLaravel, siMailchimp, siMeta, siMysql, siOpenai, siPhp, siPython, siRailway, siReact, siShopify, siSquare, siTailwindcss, siWhatsapp, siWordpress } from 'simple-icons'
+import { siBootstrap, siCanva, siClaude, siCss, siFigma, siGithub, siGooglegemini, siHtml5, siJavascript, siLaravel, siMailchimp, siMeta, siMysql, siOpenai, siPhp, siPython, siRailway, siReact, siShopify, siSquare, siTailwindcss, siWhatsapp, siWordpress, type SimpleIcon } from 'simple-icons'
 import { categories, certificates, contact, faqs, footerTools, niches, profile, projects, services, technologies, testimonials, workflow, type Media, type Project, type Testimonial } from './content'
 import { CaseStudy, Cover, Dialog, Lightbox, Tabs } from './gallery'
 import '@fontsource-variable/space-grotesk'
@@ -25,7 +25,7 @@ const toolCategoryIcons: Record<keyof typeof technologies, LucideIcon> = {
   'Development workflow': GitBranch,
   'AI-assisted workflow': Sparkles,
 }
-const brandIcons: Record<string, { path: string }> = {
+const brandIcons: Record<string, SimpleIcon> = {
   HTML: siHtml5, CSS: siCss, JavaScript: siJavascript, PHP: siPhp, Python: siPython, React: siReact, Laravel: siLaravel,
   'Tailwind CSS': siTailwindcss, Bootstrap: siBootstrap, MySQL: siMysql, Figma: siFigma, Canva: siCanva,
   Shopify: siShopify, WordPress: siWordpress, Square: siSquare, 'Meta Business Suite': siMeta, Mailchimp: siMailchimp,
@@ -287,8 +287,8 @@ function Tools() {
         const brand = brandIcons[tool]
         const Fallback = tool === 'SQL' ? Database : tool === 'Responsive Design' ? Globe2 : toolCategoryIcons[category]
         return <li key={tool} style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}>
-          <span className="tool-icon" aria-hidden="true">{brand
-            ? <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor"><path d={brand.path} /></svg>
+          <span className={brand ? 'tool-icon has-brand-icon' : 'tool-icon'} aria-hidden="true">{brand
+            ? <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" style={{ color: `#${brand.hex}` }}><path d={brand.path} /></svg>
             : <Fallback size={23} />}</span>
           <span>{tool}</span>
         </li>
