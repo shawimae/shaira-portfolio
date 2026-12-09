@@ -837,3 +837,12 @@ textarea { resize: vertical; }
 @media (max-width: 480px) {
   .product-listing-grid { grid-template-columns: 1fr; }
 }
+
+.fashion-ai-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.fashion-ai-grid img { height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: .4rem; }
+@media (max-width: 760px) {
+  .fashion-ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .fashion-ai-grid { grid-template-columns: 1fr; }
+}

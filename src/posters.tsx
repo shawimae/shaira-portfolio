@@ -33,6 +33,14 @@ const posterCollections: Collection[] = [
       { kind: 'comparison', title: 'Product listing 5', src: '/images/posters/product-listing/product-listing-05-before.png', after: '/images/posters/product-listing/product-listing-05-after.jpg', alt: 'Before product photo', afterAlt: 'After product photo' },
     ],
   },
+  {
+    title: 'Fashion E-commerce AI Generation',
+    items: [
+      { kind: 'image', title: "Women's knee-high boots – AI product listing", src: '/images/posters/fashion-ecommerce-ai/fashion-ai-womens-boots.png', alt: "AI-generated fashion e-commerce product listing for women's black knee-high boots" },
+      { kind: 'image', title: "Men's suede blazer – AI product listing", src: '/images/posters/fashion-ecommerce-ai/fashion-ai-mens-blazer.png', alt: "AI-generated fashion e-commerce product listing for a men's suede blazer" },
+      { kind: 'image', title: "Men's waterproof parka – AI product listing", src: '/images/posters/fashion-ecommerce-ai/fashion-ai-mens-parka.png', alt: "AI-generated fashion e-commerce product listing for a men's waterproof parka" },
+    ],
+  },
 ]
 
 const reelCollections: Collection[] = [
@@ -71,7 +79,7 @@ function CollectionGallery({ collections, reels = false }: { collections: Collec
         <button className="button outline" type="button" disabled={page === collections.length - 1} onClick={() => setPage(page + 1)}>Next <ArrowRight size={16} aria-hidden="true" /></button>
       </div>
     </div>
-    <div className={reels ? "poster-gallery-grid reel-gallery-grid" : page === 1 ? "poster-gallery-grid flyer-gallery-grid" : page === 2 ? "poster-gallery-grid product-listing-grid" : "poster-gallery-grid"}>
+    <div className={reels ? "poster-gallery-grid reel-gallery-grid" : page === 1 ? "poster-gallery-grid flyer-gallery-grid" : page === 2 ? "poster-gallery-grid product-listing-grid" : page === 3 ? "poster-gallery-grid fashion-ai-grid" : "poster-gallery-grid"}>
       {items.map((item, index) => <button type="button" key={item.src} aria-label={reels ? `Play ${item.title}` : item.title} onClick={() => setOpen(index)}>
         {item.kind === 'comparison' && item.after
           ? <div className="comparison-preview" aria-hidden="true">
