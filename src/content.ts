@@ -118,7 +118,7 @@ export const services = [
   },
 ]
 
-export const categories = ['All Projects', 'Websites', 'UI/UX', 'Social Media', 'Graphic Design', 'Video Content', 'System Development']
+export const categories = ['Websites, UI/UX & System Development', 'Posters, Carousels & Stories', 'Reels & Content']
 
 export const niches = [
   {
@@ -153,7 +153,7 @@ function publicCaptures(folder: string, filename: string, page: string) {
 export const projects: Project[] = [
   {
     id: 'house-of-brands', brand: 'House of Brands', title: 'Building a connected e-commerce experience',
-    role: 'Shopify Developer & E-Commerce Virtual Assistant', type: 'Project-based client work', categories: ['Websites', 'UI/UX'],
+    role: 'Shopify Developer & E-Commerce Virtual Assistant', type: 'Project-based client work', categories: [categories[0]],
     overview: 'Storefront and catalog work for House of Brands Skincare and Longevity Well Inc. across three platforms.',
     challenge: 'Give shoppers a clear way to browse skincare products across storefronts with different platform requirements.',
     approach: 'Adapted layouts and customizations to client preferences and business requirements, with attention to product discovery and responsive design.',
@@ -168,7 +168,7 @@ export const projects: Project[] = [
   },
   {
     id: 'aeryve', brand: 'AERYVE', title: 'A refined digital storefront for activewear',
-    role: 'Shopify Developer & E-Commerce Virtual Assistant', type: 'Project-based client work', categories: ['Websites', 'UI/UX'],
+    role: 'Shopify Developer & E-Commerce Virtual Assistant', type: 'Project-based client work', categories: [categories[0]],
     overview: 'Shopify storefront customization for a fashion brand, covering the path from discovery to product detail.',
     challenge: 'Present collections and promotional content in a clear, coherent storefront across screen sizes.',
     approach: 'Customized the Shopify theme and adapted reusable sections for the homepage, collections and product pages.',
@@ -187,7 +187,7 @@ export const projects: Project[] = [
   },
   {
     id: 'elnaris', brand: 'ELNARÍS Perfumes', title: 'A story in every scent',
-    role: 'Social Media Manager', type: 'Brand project', categories: ['Social Media', 'Graphic Design', 'Video Content'],
+    role: 'Social Media Manager', type: 'Brand project', categories: [categories[1], categories[2]],
     overview: 'Creative content and publishing for a fragrance brand across still, carousel and short-form formats.',
     challenge: 'Give individual scents a distinct story within a consistent social presence.',
     approach: 'Organized content around fragrance education, product storytelling and campaign messaging.',
@@ -197,7 +197,7 @@ export const projects: Project[] = [
   },
   {
     id: 'positive-nation', brand: 'Positive Nation Company', title: 'Designing consistent digital brand experiences',
-    role: 'Social Media Manager & Graphic Designer', type: 'Employment', categories: ['Social Media', 'Graphic Design', 'Video Content'],
+    role: 'Social Media Manager & Graphic Designer', type: 'Employment', categories: [categories[1], categories[2]],
     overview: 'Graphic design and social content spanning promotions, publishing and brand collateral.',
     challenge: 'Keep the brand recognizable across a mix of print and digital formats.',
     approach: 'Developed marketing materials and reusable formats around the publishing calendar.',
@@ -207,7 +207,7 @@ export const projects: Project[] = [
   },
   {
     id: 'zengit', brand: 'Zengit Company', title: 'Connecting content with audience strategy',
-    role: 'Social Media Manager', type: 'Employment', categories: ['Social Media', 'Graphic Design'],
+    role: 'Social Media Manager', type: 'Employment', categories: [categories[1]],
     overview: 'Content strategy and social media publishing for Facebook and Instagram.',
     challenge: 'Connect campaign ideas to a usable publishing plan and monitor how content performs.',
     approach: 'Organized campaigns by channel and used publishing calendars to keep content aligned with the plan.',
@@ -216,30 +216,151 @@ export const projects: Project[] = [
     groups: [{ label: 'Social creatives', layout: 'grid' }, { label: 'Campaign planning', layout: 'calendar' }, { label: 'Performance monitoring', layout: 'analytics' }],
   },
   {
+    id: 'seegreen', brand: 'SeeGreen', title: 'SeeGreen Landing Page',
+    role: 'Landing page UI Designer', type: 'UI/UX design', categories: [categories[0]],
+    overview: 'Landing page for a gamified tree-planting app that introduces planting challenges, rewards, and community impact.',
+    challenge: 'Explain how planting, earning rewards, and tracking impact fit together.',
+    approach: 'Used a welcome section, app preview, and step-by-step guide to introduce the experience.',
+    contributions: ['Landing page UI'],
+    tools: [],
+    cover: '/images/projects/seegreen/welcome.png',
+    groups: [
+      { label: 'Landing Page Overview', layout: 'grid', media: [
+        { kind: 'image', title: 'Welcome to SeeGreen', src: '/images/projects/seegreen/welcome.png' },
+        { kind: 'image', title: 'App Introduction', src: '/images/projects/seegreen/app.png' },
+        { kind: 'image', title: 'How It Works', src: '/images/projects/seegreen/how-it-works.png' },
+        { kind: 'image', title: 'Latest Plantings and Community Impact', src: '/images/projects/seegreen/latest-plantings.png' },
+      ] },
+    ],
+  },
+
+  {
+    id: 'buseat', brand: 'Buseat', title: 'Buseat Landing Page',
+    role: 'Landing page UI Designer', type: 'UI/UX design', categories: [categories[0]],
+    overview: 'A commuter app landing page that introduces bus tracking, route information, and trip notifications.',
+    challenge: 'Show commuters how the app can help them plan and track a ride.',
+    approach: 'Used an introductory hero, feature highlights, and mobile screen previews to explain the product.',
+    contributions: ['Landing page UI'],
+    tools: [],
+    cover: '/images/projects/buseat/landing.png',
+    groups: [
+      { label: 'Landing Page Overview', layout: 'grid', media: [
+        { kind: 'image', title: 'BusPath landing page', src: '/images/projects/buseat/landing.png' },
+      ] },
+    ],
+  },
+
+  {
     id: 'scroll', brand: 'SCROLL', title: 'Reimagining academic research accessibility',
-    role: 'Lead UI/UX Designer', type: 'Capstone project', categories: ['UI/UX', 'System Development'],
+    role: 'Lead UI/UX Designer', type: 'Capstone project', categories: [categories[0]],
     overview: 'An Intelligent Integrated Thesis Repository and Journal Management System with Elasticsearch & Semantic AI.',
     challenge: 'Make academic research easier to find while giving repository and journal workflows a clear structure.',
     approach: 'Mapped the information architecture and user flows, then designed responsive screens and reusable interface components.',
-    contributions: ['Dashboard and search interface', 'Information architecture, user flows and wireframes', 'Responsive screens, design system and interactive components'],
+    contributions: ['Landing page UI', 'Public research discovery and publication previews', 'Responsive layout and reusable interface components'],
     tools: ['Figma', 'Wireframing', 'Prototyping', 'Elasticsearch'],
-    groups: [{ label: 'Dashboard', layout: 'browser' }, { label: 'Search experience', layout: 'browser' }, { label: 'Mobile screens', layout: 'phone' }, { label: 'Flows and wireframes', layout: 'grid' }, { label: 'Design system', layout: 'grid' }],
+    cover: '/images/projects/scroll/welcome.png',
+    groups: [
+      { label: 'Landing Page Overview', layout: 'grid', media: [
+        { kind: 'image', title: 'Welcome to SCROLL', src: '/images/projects/scroll/welcome.png' },
+        { kind: 'image', title: 'Our Services', src: '/images/projects/scroll/services.png' },
+        { kind: 'image', title: 'Recent Publications', src: '/images/projects/scroll/publications.png' },
+        { kind: 'image', title: 'Advanced Search and Discovery', src: '/images/projects/scroll/search.png' },
+        { kind: 'image', title: 'Trending Research Topics and Footer', src: '/images/projects/scroll/trends.png' },
+      ] },
+    ],
   },
   {
-    id: 'jdmt', brand: 'JDMT Information Technology Services', title: 'Digital systems built for everyday operations',
-    role: 'Full Stack & Shopify Developer Intern', type: 'Internship', categories: ['Websites', 'UI/UX', 'System Development'],
-    overview: 'Frontend and backend work covering internal operational systems and a public website.',
-    challenge: 'Translate ticketing, customer feedback and website requirements into usable business workflows.',
-    approach: 'Combined interface design and responsive frontend development with backend integration.',
-    contributions: ['Ticketing system workflows', 'Responsive public website development', 'Customer feedback management interfaces and integration'],
+    id: 'jms', brand: 'JMS', title: 'Journal Management System',
+    role: 'Landing page UI Designer', type: 'UI/UX design', categories: [categories[0]],
+    overview: 'Landing page for an academic journal platform that introduces the site and guides visitors to published research.',
+    challenge: 'Make it easy for visitors to discover journals and find their way around the platform.',
+    approach: 'Designed the landing page around a clear welcome message, research discovery, and straightforward navigation.',
+    contributions: ['Landing page UI'],
+    tools: [],
+    cover: '/images/projects/jms/landing.png',
+    groups: [
+      { label: 'Landing Page UI', layout: 'grid', media: [
+        { kind: 'image', title: 'Navigation and Welcome', src: '/images/projects/jms/landing.png' },
+        { kind: 'image', title: 'Journals', src: '/images/projects/jms/journals.png' },
+        { kind: 'image', title: 'Recent Articles', src: '/images/projects/jms/recent-articles.png' },
+        { kind: 'image', title: 'Published Article Counter', src: '/images/projects/jms/article-counter.png' },
+        { kind: 'image', title: 'Contact Us', src: '/images/projects/jms/contact.png' },
+      ] },
+    ],
+  },
+
+  {
+    id: 'jdmt', brand: 'JDMT Information Technology Services', title: 'JDMT Public Website',
+    role: 'Full Stack & Shopify Developer Intern', type: 'Internship', categories: [categories[0]],
+    overview: 'Responsive public website for JDMT Information Technology Services.',
+    challenge: 'Give visitors a clear overview of JDMT and its services.',
+    approach: 'Combined interface design with responsive frontend development.',
+    contributions: ['Responsive public website development'],
     tools: [],
     cover: '/images/projects/jdmt/jdmt-desktop.webp',
     groups: [
       { label: 'Public Website', layout: 'browser', url: 'https://jdmt-itservices.com/', deviceMedia: publicCaptures('jdmt', 'jdmt', 'JDMT homepage') },
-      { label: 'Ticketing System', layout: 'browser' },
-      { label: 'Customer Feedback Management System', layout: 'browser' },
     ],
   },
+  {
+    id: 'jdmt-ticketing', brand: 'JDMT Information Technology Services', title: 'Ticketing System',
+    role: 'Full Stack & Shopify Developer Intern', type: 'Internship', categories: [categories[0]],
+    overview: 'Internal support system for tracking tickets and managing quotations and sales.',
+    challenge: 'Give the support team one place to log requests, manage ticket status, and track quotations.',
+    approach: 'Designed ticketing workflows and integrated the interface with backend operations.',
+    contributions: ['Ticket dashboard and filters', 'Ticket creation workflow', 'Quotation and sales interfaces'],
+    tools: [],
+    cover: '/images/projects/jdmt/ticketing/dashboard.png',
+    groups: [
+      { label: 'Ticketing System', layout: 'grid', media: [
+        { kind: 'image', title: 'Dashboard Overview', src: '/images/projects/jdmt/ticketing/dashboard.png' },
+        { kind: 'image', title: 'Ticket Dashboard', src: '/images/projects/jdmt/ticketing/tickets.png' },
+        { kind: 'image', title: 'Quotations and Sales', src: '/images/projects/jdmt/ticketing/quotations.png' },
+        { kind: 'image', title: 'Add Ticket', src: '/images/projects/jdmt/ticketing/add-ticket.png' },
+        { kind: 'image', title: 'Profile', src: '/images/projects/jdmt/ticketing/profile.png' },
+      ] },
+    ],
+  },
+  {
+    id: 'jdmt-feedback', brand: 'JDMT Information Technology Services', title: 'Customer Feedback Management System',
+    role: 'Full Stack & Shopify Developer Intern', type: 'Internship', categories: [categories[0]],
+    overview: 'Tugon is a feedback system for collecting customer responses and reviewing store performance.',
+    challenge: 'Help store teams collect, organize, and act on customer feedback across branches.',
+    approach: 'Designed feedback management interfaces and connected them to the system workflows.',
+    contributions: ['Feedback management', 'Store analytics and reports', 'Questionnaire builder and customer feedback flow'],
+    tools: [],
+    cover: '/images/projects/jdmt/tugon/screen-1.png',
+    groups: [
+      {
+        label: 'Customer Feedback Management System',
+        layout: 'grid',
+        media: [
+          'Admin Dashboard',
+          'Multi-Store Management',
+          'Per-Store Analytics - Admin View',
+          'Per-Store Analytics - Store View',
+          'Reports and Exports',
+          'Feedback Management',
+          'Custom Questionnaire Builder',
+          'Staff Management',
+          'Role-Based Access',
+          'Real-Time Notifications',
+          'Messaging and Renewal',
+          'License Renewal Request',
+          'History Logs - Admin View',
+          'History Logs - Store View',
+          'Review Rewards and Links',
+          'Reward Codes',
+          'QR Code System',
+          'Customer Feedback Form',
+          'Feedback Confirmation',
+          'Feedback Confirmation with Google Review',
+          'Feedback Confirmation with Review Reward',
+        ].map((title, index) => ({ kind: 'image', title, src: `/images/projects/jdmt/tugon/screen-${index + 1}.png` })),
+      },
+    ],
+  },
+
 ]
 
 export const technologies = {

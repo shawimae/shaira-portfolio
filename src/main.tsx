@@ -7,6 +7,7 @@ import { CaseStudy, Cover, Dialog, Lightbox, Tabs } from './gallery'
 import '@fontsource-variable/space-grotesk'
 import '@fontsource-variable/inter'
 import '@fontsource/ibm-plex-mono/latin-400.css'
+import { PosterGallery, ReelGallery } from './posters'
 import './styles.css'
 import './coquette.css'
 import './butter-pink.css'
@@ -214,20 +215,21 @@ function Services() {
 }
 
 function Work({ openProject }: { openProject: (project: Project) => void }) {
-  const [filter, setFilter] = useState('All Projects')
-  const visible = projects.filter((project) => filter === 'All Projects' || project.categories.includes(filter))
+  const [filter, setFilter] = useState(categories[0])
+  const visible = projects.filter((project) => project.categories.includes(filter))
   return <section className="section work-section" id="work" tabIndex={-1}><div className="shell">
     <SectionTitle title="Selected Work" />
     <div className="filter-list" role="group" aria-label="Filter projects">
       {categories.map((category) => <button type="button" key={category} aria-pressed={category === filter} onClick={() => setFilter(category)}>{category}</button>)}
     </div>
+    {filter === categories[1] ? <PosterGallery /> : filter === categories[2] ? <ReelGallery /> : <>
     <p className="sr-only" role="status">{visible.length} projects</p>
     <div className="project-grid" key={filter}>{visible.map((project) => <article className="project-card" key={project.id}>
       <button type="button" onClick={() => openProject(project)}>
         <div className="project-visual"><Cover project={project} /><span className="project-arrow" aria-hidden="true"><ArrowUpRight /></span></div>
-        <div className="project-description"><p className="eyebrow">{project.brand}</p><h3>{project.title}</h3></div>
+        <div className="project-description"><h3>{project.title}</h3></div>
       </button>
-    </article>)}</div>
+    </article>)}</div></>}
   </div></section>
 }
 

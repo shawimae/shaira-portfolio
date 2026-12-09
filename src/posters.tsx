@@ -1,0 +1,72 @@
+import { useState } from 'react'
+import { ArrowLeft, ArrowRight, Play } from 'lucide-react'
+import type { Media } from './content'
+import { Lightbox } from './gallery'
+
+type Collection = { title: string; items: Media[] }
+
+const posterCollections: Collection[] = [
+  {
+    title: 'Carousel & Graphics',
+    items: [
+      { kind: 'image', title: 'Carousel and graphics collection', src: '/images/posters/carousel-and-graphics.png' },
+      { kind: 'image', title: 'Re-Humanising Sample Grid', src: '/images/posters/re-humanising-sample-grid.jpg' },
+    ],
+  },
+  {
+    title: 'Flyers and Brandkits',
+    items: [
+      { kind: 'image', title: 'Chilli’s Gadget Shop', src: '/images/posters/chillis-flyer.jpg' },
+      { kind: 'image', title: 'Elnarís', src: '/images/posters/elnaris-flyer.png' },
+      { kind: 'image', title: 'Re-Humanising', src: '/images/posters/re-humanising-flyer.jpg' },
+      { kind: 'image', title: 'A2ZENG Wellness services flyer', src: '/images/posters/a2zeng-wellness-services.png' },
+      { kind: 'image', title: 'A2ZENG Wellness offer flyer', src: '/images/posters/a2zeng-wellness-offer.png' },
+    ],
+  },
+]
+
+const reelCollections: Collection[] = [
+  { title: 'Human Reels', items: reelItems(1, 'Human reel') },
+  { title: 'Fragrance Reels', items: reelItems(6, 'Fragrance reel') },
+]
+
+function reelItems(first: number, label: string): Media[] {
+  return Array.from({ length: 5 }, (_, index) => {
+    const file = `/videos/reels/reel-${first + index}`
+    return { kind: 'video', src: `${file}.mp4`, poster: `${file}.jpg`, title: `${label} ${index + 1}` }
+  })
+}
+
+export function PosterGallery() {
+  return <CollectionGallery collections={posterCollections} />
+}
+
+export function ReelGallery() {
+  return <CollectionGallery collections={reelCollections} reels />
+}
+
+function CollectionGallery({ collections, reels = false }: { collections: Collection[]; reels?: boolean }) {
+  const [page, setPage] = useState(0)
+  const [open, setOpen] = useState<number | null>(null)
+  const { title, items } = collections[page]
+
+  return <div className="poster-gallery">
+    <div className="poster-gallery-header">
+      <div aria-live="polite">
+        <h3>{title}</h3>
+      </div>
+      <div className="poster-gallery-controls" role="group" aria-label="Browse collections">
+        <button className="button outline" type="button" disabled={page === 0} onClick={() => setPage(page - 1)}><ArrowLeft size={16} aria-hidden="true" /> Back</button>
+        <span aria-live="polite">{page + 1} / {collections.length}</span>
+        <button className="button outline" type="button" disabled={page === collections.length - 1} onClick={() => setPage(page + 1)}>Next <ArrowRight size={16} aria-hidden="true" /></button>
+      </div>
+    </div>
+    <div className={reels ? "poster-gallery-grid reel-gallery-grid" : page === 1 ? "poster-gallery-grid flyer-gallery-grid" : "poster-gallery-grid"}>
+      {items.map((item, index) => <button type="button" key={item.src} aria-label={reels ? `Play ${item.title}` : item.title} onClick={() => setOpen(index)}>
+        <img src={item.poster ?? item.src} alt="" loading="lazy" decoding="async" />
+        {reels && <span className="reel-play" aria-hidden="true"><Play size={20} /></span>}
+      </button>)}
+    </div>
+    {open !== null && <Lightbox items={items} start={open} close={() => setOpen(null)} />}
+  </div>
+}
