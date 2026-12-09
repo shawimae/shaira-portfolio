@@ -23,6 +23,16 @@ const posterCollections: Collection[] = [
       { kind: 'image', title: 'A2ZENG Wellness offer flyer', src: '/images/posters/a2zeng-wellness-offer.png' },
     ],
   },
+  {
+    title: 'Product Listings',
+    items: [
+      { kind: 'comparison', title: 'Product listing 1', src: '/images/posters/product-listing/product-listing-01-before.jpg', after: '/images/posters/product-listing/product-listing-01-after.png', alt: 'Before product photo', afterAlt: 'After product photo' },
+      { kind: 'comparison', title: 'Product listing 2', src: '/images/posters/product-listing/product-listing-02-before.jpg', after: '/images/posters/product-listing/product-listing-02-after.png', alt: 'Before product photo', afterAlt: 'After product photo' },
+      { kind: 'comparison', title: 'Product listing 3', src: '/images/posters/product-listing/product-listing-03-before.jpg', after: '/images/posters/product-listing/product-listing-03-after.png', alt: 'Before product photo', afterAlt: 'After product photo' },
+      { kind: 'comparison', title: 'Product listing 4', src: '/images/posters/product-listing/product-listing-04-before.png', after: '/images/posters/product-listing/product-listing-04-after.png', alt: 'Before product photo', afterAlt: 'After product photo' },
+      { kind: 'comparison', title: 'Product listing 5', src: '/images/posters/product-listing/product-listing-05-before.png', after: '/images/posters/product-listing/product-listing-05-after.jpg', alt: 'Before product photo', afterAlt: 'After product photo' },
+    ],
+  },
 ]
 
 const reelCollections: Collection[] = [
@@ -61,9 +71,15 @@ function CollectionGallery({ collections, reels = false }: { collections: Collec
         <button className="button outline" type="button" disabled={page === collections.length - 1} onClick={() => setPage(page + 1)}>Next <ArrowRight size={16} aria-hidden="true" /></button>
       </div>
     </div>
-    <div className={reels ? "poster-gallery-grid reel-gallery-grid" : page === 1 ? "poster-gallery-grid flyer-gallery-grid" : "poster-gallery-grid"}>
+    <div className={reels ? "poster-gallery-grid reel-gallery-grid" : page === 1 ? "poster-gallery-grid flyer-gallery-grid" : page === 2 ? "poster-gallery-grid product-listing-grid" : "poster-gallery-grid"}>
       {items.map((item, index) => <button type="button" key={item.src} aria-label={reels ? `Play ${item.title}` : item.title} onClick={() => setOpen(index)}>
-        <img src={item.poster ?? item.src} alt="" loading="lazy" decoding="async" />
+        {item.kind === 'comparison' && item.after
+          ? <div className="comparison-preview" aria-hidden="true">
+            <div><img src={item.src} alt="" loading="lazy" decoding="async" /><span>Before</span></div>
+            <div><img src={item.after} alt="" loading="lazy" decoding="async" /><span>After</span></div>
+          </div>
+          : <img src={item.poster ?? item.src} alt="" loading="lazy" decoding="async" />}
+        {item.kind === 'comparison' && <span className="comparison-title">{item.title}</span>}
         {reels && <span className="reel-play" aria-hidden="true"><Play size={20} /></span>}
       </button>)}
     </div>

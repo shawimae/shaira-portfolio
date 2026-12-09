@@ -824,3 +824,16 @@ textarea { resize: vertical; }
 .flyer-gallery-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
 .flyer-gallery-grid button { max-width: 100%; padding: .2rem; }
 .flyer-gallery-grid img { width: auto; max-width: 100%; height: clamp(145px, 22vw, 260px); border-radius: .45rem; }
+
+.product-listing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.comparison-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; width: 100%; }
+.comparison-preview > div { position: relative; min-width: 0; overflow: hidden; border-radius: .4rem; background: var(--surface); }
+.comparison-preview img { height: clamp(150px, 22vw, 260px); }
+.comparison-preview > div > span { position: absolute; inset: .4rem auto auto .4rem; padding: .2rem .4rem; border-radius: 999px; color: var(--on-accent); background: var(--pink); font: .65rem/1.2 var(--mono); }
+.comparison-title { display: block; padding: .65rem .2rem .15rem; font-size: .9rem; }
+@media (max-width: 760px) {
+  .product-listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .product-listing-grid { grid-template-columns: 1fr; }
+}
