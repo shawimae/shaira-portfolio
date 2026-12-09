@@ -257,7 +257,7 @@ section:focus { outline: none; }
 }
 .work-section, .panel-section, .faq-section { border-block: 1px solid var(--line); background: var(--section-bg); }
 .filter-list, .tabs, .device-options { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.filter-list { margin-bottom: 1.05rem; }
+.filter-list { justify-content: center; margin-bottom: 1.05rem; }
 .filter-list button, .tabs button, .device-options button { min-height: 42px; padding: .52rem .85rem; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--muted); font-size: .82rem; font-weight: 560; }
 .filter-list button[aria-pressed="true"], .tabs button[aria-selected="true"], .device-options button[aria-pressed="true"] { border-color: var(--control-line); color: var(--aqua); background: color-mix(in srgb, var(--aqua) 10%, transparent); }
 .filter-list button:hover, .tabs button:hover, .device-options button:hover { color: var(--ink); border-color: var(--control-line); }
@@ -525,17 +525,6 @@ section:focus { outline: none; }
 .site-footer:focus { outline: none; }
 .closing-strip.marquee { padding-block: .95rem; background: color-mix(in srgb, var(--closing-accent) 13%, var(--surface)); }
 .closing-strip .marquee-track { animation-duration: 115s; }
-.closing-strip .marquee-set span {
-  gap: .9rem;
-  padding-inline-end: 1.05rem;
-  color: var(--ink);
-  font: 650 .9rem/1.25 var(--body);
-  letter-spacing: 0;
-  text-transform: none;
-  -webkit-text-fill-color: currentColor;
-  -webkit-text-stroke: 0;
-}
-.closing-strip .marquee-set span svg { flex: none; width: .82rem; color: var(--closing-accent); }
 .closing-copy {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
@@ -565,6 +554,7 @@ section:focus { outline: none; }
   transition: border-color .2s, color .2s;
 }
 .closing-link span { display: block; color: var(--muted); font-size: .75rem; }
+.closing-link strong { display: block; color: var(--ink); font-size: .9rem; }
 .closing-link > svg {
   order: -1;
   flex: none;
@@ -576,6 +566,7 @@ section:focus { outline: none; }
   background: color-mix(in srgb, var(--closing-accent) 67%, white);
 }
 .closing-link:hover { border-color: var(--aqua); color: var(--aqua); }
+.closing-link:hover strong { color: var(--aqua); }
 label { display: block; width: 100%; font-size: .83rem; font-weight: 600; }
 label > span { color: var(--muted); font-weight: 400; }
 input:not([type="range"]), textarea, select { display: block; width: 100%; min-height: 43px; margin-top: .3rem; padding: .55rem .65rem; border: 1px solid var(--control-line); border-radius: 4px; color: var(--ink); background: var(--surface); font-size: 1rem; }

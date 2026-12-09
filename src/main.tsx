@@ -218,7 +218,7 @@ function Work({ openProject }: { openProject: (project: Project) => void }) {
   const [filter, setFilter] = useState(categories[0])
   const visible = projects.filter((project) => project.categories.includes(filter))
   return <section className="section work-section" id="work" tabIndex={-1}><div className="shell">
-    <SectionTitle title="Selected Work" />
+    <SectionTitle title="Sample Works" />
     <div className="filter-list" role="group" aria-label="Filter projects">
       {categories.map((category) => <button type="button" key={category} aria-pressed={category === filter} onClick={() => setFilter(category)}>{category}</button>)}
     </div>
