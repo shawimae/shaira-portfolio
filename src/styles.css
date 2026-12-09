@@ -256,11 +256,42 @@ section:focus { outline: none; }
   overflow-wrap: anywhere;
 }
 .work-section, .panel-section, .faq-section { border-block: 1px solid var(--line); background: var(--section-bg); }
+.work-section {
+  border-block-color: color-mix(in srgb, var(--aqua) 32%, var(--line));
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--aqua) 11%, transparent), transparent 58%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--pink) 8%, transparent), transparent 48%),
+    var(--section-bg);
+}
+.work-section .section-title .gradient-text {
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--aqua) 30%, transparent));
+}
 .filter-list, .tabs, .device-options { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .filter-list { justify-content: center; margin-bottom: 1.05rem; }
 .filter-list button, .tabs button, .device-options button { min-height: 42px; padding: .52rem .85rem; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--muted); font-size: .82rem; font-weight: 560; }
 .filter-list button[aria-pressed="true"], .tabs button[aria-selected="true"], .device-options button[aria-pressed="true"] { border-color: var(--control-line); color: var(--aqua); background: color-mix(in srgb, var(--aqua) 10%, transparent); }
 .filter-list button:hover, .tabs button:hover, .device-options button:hover { color: var(--ink); border-color: var(--control-line); }
+.work-section .filter-list button {
+  min-height: 46px;
+  padding: .6rem 1rem;
+  border-color: color-mix(in srgb, var(--aqua) 45%, var(--control-line));
+  border-radius: 999px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  font-weight: 650;
+  transition: background-color .2s, border-color .2s, box-shadow .2s, color .2s, transform .2s;
+}
+.work-section .filter-list button:hover {
+  transform: translateY(-1px);
+  border-color: var(--pink);
+  background: color-mix(in srgb, var(--pink) 16%, var(--panel));
+}
+.work-section .filter-list button[aria-pressed="true"] {
+  border-color: transparent;
+  color: var(--on-accent);
+  background: linear-gradient(115deg, var(--aqua), var(--pink));
+  box-shadow: 0 7px 22px color-mix(in srgb, var(--aqua) 22%, transparent);
+}
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 1.3vw, 1rem); animation: enter .42s both; }
 .project-card { min-width: 0; border: 1px solid var(--line); background: var(--bg); transition: border-color .25s, box-shadow .25s; }
 .project-card:is(:hover, :focus-within) { border-color: var(--control-line); box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 11%, transparent); }
