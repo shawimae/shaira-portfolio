@@ -69,8 +69,9 @@ p { color: var(--muted); }
 section:focus { outline: none; }
 .shell { width: min(calc(100% - var(--gutter) * 2), 1320px); margin-inline: auto; }
 .section { padding-block: clamp(2.7rem, 5.1vw, 5.35rem); }
-.section-title { max-width: 890px; margin-bottom: clamp(1.15rem, 3vw, 2.3rem); }
+.section-title { max-width: 890px; margin: 0 auto clamp(1.15rem, 3vw, 2.3rem); text-align: center; }
 .section-title .eyebrow { margin-bottom: 1rem; }
+.section-title .section-description { margin-inline: auto; }
 .section-description { max-width: 61ch; margin-top: 1.2rem; }
 .eyebrow { color: var(--aqua); font: 400 .77rem/1.5 var(--mono); letter-spacing: .105em; text-transform: uppercase; }
 .gradient-text { background: var(--gradient); color: var(--ink); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -220,7 +221,7 @@ section:focus { outline: none; }
 .marquee-set span:nth-child(even) { color: var(--pink); -webkit-text-fill-color: transparent; -webkit-text-stroke: 1px var(--pink); }
 .marquee-set svg { color: var(--pink); width: clamp(1rem, 2vw, 1.55rem); height: auto; }
 .marquee-set span:nth-child(even) svg { color: var(--aqua); }
-.services > h2 { margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+.services > h2 { margin-bottom: clamp(1.5rem, 3vw, 2.75rem); text-align: center; }
 .services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .85rem; }
 .service-card {
   --service-accent: var(--aqua);
