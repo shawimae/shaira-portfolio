@@ -391,7 +391,7 @@ function Footer() {
       <SectionTitle label="WORK WITH SHAIRA" title={<>Let’s make something <span className="gradient-text">meaningful.</span></>} description="Tell me what you’re working on and where you could use support. I’d love to hear about your project." />
       <div className="closing-links">
         <a className="closing-link" href={`mailto:${contact.email}`}><div><span>Email me</span><strong>{contact.email}</strong></div><Mail size={19} aria-hidden="true" /></a>
-        {contact.whatsapp && <a className="closing-link" href={`https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"><div><span>WhatsApp</span><strong>{contact.whatsapp}</strong></div><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path} /></svg></a>}
+        {contact.whatsapp && <a className="closing-link" href={`https://wa.me/${contact.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Shaira, I would like to discuss a project.')}`} target="_blank" rel="noreferrer"><div><span>WhatsApp</span><strong>{contact.whatsapp}</strong></div><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path} /></svg></a>}
         {contact.linkedin && <a className="closing-link" href={contact.linkedin} target="_blank" rel="noreferrer"><div><span>LinkedIn</span><strong>{profile.name}</strong></div><Linkedin size={19} aria-hidden="true" /></a>}
       </div>
     </div>
