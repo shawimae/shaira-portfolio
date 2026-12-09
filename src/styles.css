@@ -87,7 +87,7 @@ section:focus { outline: none; }
 .icon-button:hover:not(:disabled) { color: var(--aqua); border-color: var(--aqua); }
 .site-header { position: sticky; z-index: 5; top: 0; background: color-mix(in srgb, var(--bg) 94%, transparent); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); }
 .nav-wrap { min-height: var(--header); display: flex; align-items: center; justify-content: space-between; }
-.monogram { color: var(--ink); font: 700 1.72rem/1 var(--display); letter-spacing: -.095em; }
+.monogram { color: var(--ink); font: 700 clamp(1rem, 1.6vw, 1.35rem)/1 var(--display); letter-spacing: -.045em; white-space: nowrap; }
 .monogram span { color: var(--aqua); }
 .nav-wrap nav { display: flex; align-items: center; gap: clamp(.85rem, 2.8vw, 3rem); margin-left: auto; }
 .nav-wrap nav a { position: relative; color: var(--muted); font-size: .86rem; font-weight: 550; transition: color .2s; }
@@ -390,7 +390,7 @@ section:focus { outline: none; }
   line-height: 1.25;
   overflow-wrap: anywhere;
   animation: enter .36s ease both;
-  transition: border-color .22s, background-color .22s, translate .22s;
+  transition: border-color .22s, background-color .22s, box-shadow .22s, translate .22s;
 }
 .tool-grid li:nth-child(even) { --tool-accent: var(--pink); }
 .tool-icon {
@@ -402,13 +402,19 @@ section:focus { outline: none; }
   border-radius: 6px;
   color: var(--tool-accent);
   background: color-mix(in srgb, var(--tool-accent) 13%, var(--surface));
+  transition: box-shadow .22s, transform .22s;
 }
 .tool-icon.has-brand-icon {
   border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   background: #fff;
 }
 @media (hover: hover) {
-  .tool-grid li:hover { border-color: var(--tool-accent); background: color-mix(in srgb, var(--tool-accent) 7%, var(--panel)); }
+  .tool-grid li:hover {
+    border-color: var(--tool-accent);
+    background: color-mix(in srgb, var(--tool-accent) 7%, var(--panel));
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--tool-accent) 16%, transparent);
+  }
+  .tool-grid li:hover .tool-icon { transform: scale(1.08) rotate(-4deg); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tool-grid li:hover { translate: 0 -3px; }

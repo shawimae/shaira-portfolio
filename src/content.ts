@@ -368,7 +368,7 @@ export const technologies = {
   Design: ['Figma', 'Canva', 'Wireframing', 'Prototyping', 'Responsive Design'],
   'E-commerce': ['Shopify', 'WordPress', 'Square', 'Liquid'],
   'Marketing and analytics': ['Metricool', 'Meta Business Suite', 'Flodesk', 'Mailchimp'],
-  'Development workflow': ['GitHub', 'Visual Studio Code', 'Railway'],
+  'Development workflow': ['Notion', 'GitHub', 'Visual Studio Code', 'Railway'],
   'AI-assisted workflow': ['ChatGPT', 'Claude', 'Google Gemini', 'Canva AI'],
 }
 

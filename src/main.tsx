@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowDown, ArrowUp, ArrowUpRight, Asterisk, Award, ChartNoAxesCombined, ChevronDown, Code2, Database, Download, GitBranch, Globe2, GraduationCap, HeartHandshake, Image, Layers3, Linkedin, Mail, Menu, MessageSquareQuote, Moon, ShoppingBag, Sparkles, Sun, X, type LucideIcon } from 'lucide-react'
-import { siBootstrap, siCanva, siClaude, siCss, siFigma, siGithub, siGooglegemini, siHtml5, siJavascript, siLaravel, siMailchimp, siMeta, siMysql, siOpenai, siPhp, siPython, siRailway, siReact, siShopify, siSquare, siTailwindcss, siWhatsapp, siWordpress, type SimpleIcon } from 'simple-icons'
+import { siBootstrap, siCanva, siClaude, siCss, siFigma, siGithub, siGooglegemini, siHtml5, siJavascript, siLaravel, siMailchimp, siMeta, siMysql, siNotion, siOpenai, siPhp, siPython, siRailway, siReact, siShopify, siSquare, siTailwindcss, siWhatsapp, siWordpress, type SimpleIcon } from 'simple-icons'
 import { categories, certificates, contact, faqs, footerTools, niches, profile, projects, services, technologies, testimonials, workflow, type Media, type Project, type Testimonial } from './content'
 import { CaseStudy, Cover, Dialog, Lightbox, Tabs } from './gallery'
 import '@fontsource-variable/space-grotesk'
@@ -29,7 +29,7 @@ const brandIcons: Record<string, SimpleIcon> = {
   HTML: siHtml5, CSS: siCss, JavaScript: siJavascript, PHP: siPhp, Python: siPython, React: siReact, Laravel: siLaravel,
   'Tailwind CSS': siTailwindcss, Bootstrap: siBootstrap, MySQL: siMysql, Figma: siFigma, Canva: siCanva,
   Shopify: siShopify, WordPress: siWordpress, Square: siSquare, 'Meta Business Suite': siMeta, Mailchimp: siMailchimp,
-  GitHub: siGithub, Railway: siRailway, ChatGPT: siOpenai, Claude: siClaude, 'Google Gemini': siGooglegemini, 'Canva AI': siCanva,
+  GitHub: siGithub, Notion: siNotion, Railway: siRailway, ChatGPT: siOpenai, Claude: siClaude, 'Google Gemini': siGooglegemini, 'Canva AI': siCanva,
 }
 
 function magnetic(event: PointerEvent<HTMLElement>) {
@@ -49,7 +49,7 @@ function SectionTitle({ label, title, description }: { label?: string; title: Re
 }
 
 function Monogram() {
-  return <a href="#home" className="monogram" aria-label="Shaira Mae, home">SM<span>.</span></a>
+  return <a href="#home" className="monogram" aria-label="Shaira Mae Umayam, home">Shaira Mae <span>Umayam</span></a>
 }
 
 function ThemeToggle() {
@@ -286,7 +286,7 @@ function Tools() {
       <ul className="tool-grid">{technologies[category].map((tool, index) => {
         const brand = brandIcons[tool]
         const Fallback = tool === 'SQL' ? Database : tool === 'Responsive Design' ? Globe2 : toolCategoryIcons[category]
-        return <li key={tool} style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}>
+        return <li key={tool} className="reveal" style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}>
           <span className={brand ? 'tool-icon has-brand-icon' : 'tool-icon'} aria-hidden="true">{brand
             ? <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" style={{ color: `#${brand.hex}` }}><path d={brand.path} /></svg>
             : <Fallback size={23} />}</span>
@@ -417,7 +417,14 @@ function App() {
       if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target) }
     }), { threshold: .17 })
     document.querySelectorAll('.reveal').forEach((node) => observer.observe(node))
-    return () => observer.disconnect()
+    const mutations = new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach((node) => {
+      if (!(node instanceof Element)) return
+      if (node.matches('.reveal')) observer.observe(node)
+      node.querySelectorAll('.reveal').forEach((child) => observer.observe(child))
+    })))
+    const main = document.querySelector('main')
+    if (main) mutations.observe(main, { childList: true, subtree: true })
+    return () => { mutations.disconnect(); observer.disconnect() }
   }, [])
 
   return <>
