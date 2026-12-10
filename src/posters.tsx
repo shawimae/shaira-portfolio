@@ -71,7 +71,7 @@ function CollectionGallery({ collections, reels = false }: { collections: Collec
   return <div className="poster-gallery">
     <div className="poster-gallery-header">
       <div aria-live="polite">
-        <h3>{title}</h3>
+        <h3 className={reels ? "sr-only" : undefined}>{title}</h3>
       </div>
       <div className="poster-gallery-controls" role="group" aria-label="Browse collections">
         <button className="button outline" type="button" disabled={page === 0} onClick={() => setPage(page - 1)}><ArrowLeft size={16} aria-hidden="true" /> Back</button>
@@ -91,6 +91,6 @@ function CollectionGallery({ collections, reels = false }: { collections: Collec
         {reels && <span className="reel-play" aria-hidden="true"><Play size={20} /></span>}
       </button>)}
     </div>
-    {open !== null && <Lightbox items={items} start={open} close={() => setOpen(null)} />}
+    {open !== null && <Lightbox items={items} start={open} close={() => setOpen(null)} hideTitle />}
   </div>
 }

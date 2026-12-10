@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowUp, ArrowUpRight, Asterisk, Award, ChartNoAxesCombined, ChevronDown, Code2, Database, Download, GitBranch, Globe2, GraduationCap, HeartHandshake, Image, Layers3, Linkedin, Mail, Menu, MessageSquareQuote, Moon, ShoppingBag, Sparkles, Sun, X, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, Asterisk, Award, ChartNoAxesCombined, ChevronDown, Code2, Database, Download, Film, GitBranch, Globe2, GraduationCap, HeartHandshake, Image, Layers3, Linkedin, Mail, Menu, MessageSquareQuote, Moon, ShoppingBag, Sparkles, Sun, X, type LucideIcon } from 'lucide-react'
 import { siBootstrap, siCanva, siClaude, siCss, siFigma, siGithub, siGooglegemini, siHtml5, siJavascript, siLaravel, siMailchimp, siMeta, siMysql, siNotion, siOpenai, siPhp, siPython, siRailway, siReact, siShopify, siSquare, siTailwindcss, siWhatsapp, siWordpress, type SimpleIcon } from 'simple-icons'
 import { categories, certificates, contact, faqs, footerTools, niches, profile, projects, services, technologies, testimonials, workflow, type Media, type Project, type Testimonial } from './content'
 import { CaseStudy, Cover, Dialog, Lightbox, Tabs } from './gallery'
@@ -178,6 +178,63 @@ function Marquee({ items, className, label }: {
   </div>
 }
 
+const portfolioMetrics = [
+  { label: 'Client Satisfaction', value: 4.9, decimals: 1, suffix: '' },
+  { label: 'Designs Created', value: 1000, decimals: 0, suffix: '+' },
+  { label: 'Web & System Projects Showcased', value: projects.filter((project) => project.categories.includes(categories[0])).length, decimals: 0, suffix: '' },
+]
+
+function PortfolioMetrics() {
+  const list = useRef<HTMLDListElement>(null)
+  const [progress, setProgress] = useState(1)
+
+  useEffect(() => {
+    const node = list.current
+    if (!node || !('IntersectionObserver' in window)) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (motion.matches) return
+
+    let frame = 0
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      if (motion.matches) return
+
+      let start: number | undefined
+      const count = (time: number) => {
+        start ??= time
+        const elapsed = Math.min((time - start) / 1050, 1)
+        setProgress(1 - (1 - elapsed) ** 3)
+        if (elapsed < 1 && !motion.matches) frame = requestAnimationFrame(count)
+        else setProgress(1)
+      }
+      setProgress(0)
+      frame = requestAnimationFrame(count)
+    }, { threshold: .35 })
+
+    observer.observe(node)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  return <dl className="portfolio-metrics reveal" ref={list}>
+    {portfolioMetrics.map(({ label, value, decimals, suffix }) => {
+      const format = (number: number) => number.toLocaleString('en-US', {
+        minimumFractionDigits: decimals, maximumFractionDigits: decimals,
+      }) + suffix
+      return <div className="portfolio-metric" key={label}>
+        <dt>{label}</dt>
+        <dd>
+          <span aria-hidden="true">{format(value * progress)}</span>
+          <span className="sr-only">{format(value)}</span>
+        </dd>
+      </div>
+    })}
+  </dl>
+}
+
 function Hero() {
   return <>
     <section className="hero" id="home" tabIndex={-1}>
@@ -191,6 +248,7 @@ function Hero() {
           </div>
         </div>
         <Portrait hero />
+        <PortfolioMetrics />
         <div className="hero-footer">
           <a href="#services"><ArrowDown size={16} /> Scroll to explore</a>
           {profile.availability && <span className="availability"><i />{profile.availability}</span>}
@@ -215,21 +273,55 @@ function Services() {
 }
 
 function Work({ openProject }: { openProject: (project: Project) => void }) {
-  const [filter, setFilter] = useState(categories[0])
-  const visible = projects.filter((project) => project.categories.includes(filter))
+  const [filter, setFilter] = useState<string | null>(null)
+  const menu = useRef<HTMLDivElement>(null)
+  const back = useRef<HTMLButtonElement>(null)
+  const lastCategory = useRef<number | null>(null)
+  const icons = [Code2, Image, Film]
+
+  useEffect(() => {
+    if (filter !== null) back.current?.focus({ preventScroll: true })
+    else if (lastCategory.current !== null) {
+      menu.current?.querySelectorAll('button')[lastCategory.current]?.focus({ preventScroll: true })
+    }
+  }, [filter])
+
+  const visible = projects.filter((project) => filter !== null && project.categories.includes(filter))
+
   return <section className="section work-section" id="work" tabIndex={-1}><div className="shell">
     <SectionTitle title={<>Sample <span className="gradient-text">Works</span></>} />
-    <div className="filter-list" role="group" aria-label="Filter projects">
-      {categories.map((category) => <button type="button" key={category} aria-pressed={category === filter} onClick={() => setFilter(category)}>{category}</button>)}
-    </div>
-    {filter === categories[1] ? <PosterGallery /> : filter === categories[2] ? <ReelGallery /> : <>
-    <p className="sr-only" role="status">{visible.length} projects</p>
-    <div className="project-grid" key={filter}>{visible.map((project) => <article className="project-card" key={project.id}>
-      <button type="button" onClick={() => openProject(project)}>
-        <div className="project-visual"><Cover project={project} /><span className="project-arrow" aria-hidden="true"><ArrowUpRight /></span></div>
-        <div className="project-description"><h3>{project.title}</h3></div>
-      </button>
-    </article>)}</div></>}
+    {filter === null ? <div className="work-laptops" ref={menu} role="group" aria-label="Sample work categories">
+      {categories.map((category, index) => {
+        const Icon = icons[index]
+        return <button type="button" className="work-laptop" key={category} onClick={() => {
+          lastCategory.current = index
+          setFilter(category)
+        }}>
+          <span className="work-laptop-screen">
+            <Icon className="work-laptop-icon" size={25} aria-hidden="true" />
+            <span>{category}</span>
+            <ArrowUpRight className="work-laptop-arrow" size={17} aria-hidden="true" />
+          </span>
+          <span className="work-laptop-base" aria-hidden="true" />
+        </button>
+      })}
+    </div> : <div className="work-results" aria-label={filter}>
+      <div className="work-results-header">
+        <button type="button" ref={back} className="button outline" onClick={() => setFilter(null)}>
+          <ArrowLeft size={17} aria-hidden="true" /> Back to categories
+        </button>
+        <h3>{filter}</h3>
+      </div>
+      {filter === categories[1] ? <PosterGallery /> : filter === categories[2] ? <ReelGallery /> : <>
+        <p className="sr-only" role="status">{visible.length} projects</p>
+        <div className="project-grid" key={filter}>{visible.map((project) => <article className="project-card" key={project.id}>
+          <button type="button" onClick={() => openProject(project)}>
+            <div className="project-visual"><Cover project={project} /><span className="project-arrow" aria-hidden="true"><ArrowUpRight /></span></div>
+            <div className="project-description"><h3>{project.title}</h3></div>
+          </button>
+        </article>)}</div>
+      </>}
+    </div>}
   </div></section>
 }
 

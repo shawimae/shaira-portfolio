@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Image, Monitor, Smartphone, Tablet, X } from 'lucide-react'
 import type { Media, Project, SampleGroup } from './content'
 
-export function Dialog({ title, children, close, className = '' }: { title: string; children: ReactNode; close: () => void; className?: string }) {
+export function Dialog({ title, children, close, className = '', hideTitle = false }: { title: string; children: ReactNode; close: () => void; className?: string; hideTitle?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const id = useId()
   useEffect(() => {
@@ -30,7 +30,7 @@ export function Dialog({ title, children, close, className = '' }: { title: stri
     }}
     onClick={(event) => { if (event.target === event.currentTarget) close() }}>
     <div className="dialog-body">
-      <header className="dialog-bar"><h2 id={id}>{title}</h2><button className="icon-button" aria-label="Close dialog" onClick={close}><X /></button></header>
+      <header className="dialog-bar"><h2 id={id} className={hideTitle ? "sr-only" : undefined}>{title}</h2><button className="icon-button" aria-label="Close dialog" onClick={close}><X /></button></header>
       {children}
     </div>
   </dialog>
@@ -92,11 +92,11 @@ function MediaView({ item }: { item: Media }) {
   return <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 760px) 90vw, 900px" alt={item.alt || item.title} decoding="async" />
 }
 
-export function Lightbox({ items, start, close }: { items: Media[]; start: number; close: () => void }) {
+export function Lightbox({ items, start, close, hideTitle = false }: { items: Media[]; start: number; close: () => void; hideTitle?: boolean }) {
   const [index, setIndex] = useState(start)
   const item = items[index]
   const move = (delta: number) => setIndex((current) => (current + items.length + delta) % items.length)
-  return <Dialog title={item.title} close={close} className="lightbox">
+  return <Dialog title={item.title} close={close} className={hideTitle ? "lightbox lightbox-titleless" : "lightbox"} hideTitle={hideTitle}>
     <div className="lightbox-stage" onKeyDown={(event) => {
       if (event.target instanceof HTMLInputElement || event.target instanceof HTMLVideoElement || items.length < 2) return
       if (event.key === 'ArrowLeft') move(-1)

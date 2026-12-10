@@ -291,7 +291,7 @@ export const projects: Project[] = [
 
   {
     id: 'jdmt', brand: 'JDMT Information Technology Services', title: 'JDMT Public Website',
-    role: 'Full Stack & Shopify Developer Intern', type: 'Internship', categories: [categories[0]],
+    role: 'Full Stack Developer', type: 'Development project', categories: [categories[0]],
     overview: 'Responsive public website for JDMT Information Technology Services.',
     challenge: 'Give visitors a clear overview of JDMT and its services.',
     approach: 'Combined interface design with responsive frontend development.',
@@ -304,7 +304,7 @@ export const projects: Project[] = [
   },
   {
     id: 'jdmt-ticketing', brand: 'JDMT Information Technology Services', title: 'Ticketing System',
-    role: 'Full Stack & Shopify Developer Intern', type: 'Internship', categories: [categories[0]],
+    role: 'Full Stack Developer', type: 'Development project', categories: [categories[0]],
     overview: 'Internal support system for tracking tickets and managing quotations and sales.',
     challenge: 'Give the support team one place to log requests, manage ticket status, and track quotations.',
     approach: 'Designed ticketing workflows and integrated the interface with backend operations.',
@@ -323,7 +323,7 @@ export const projects: Project[] = [
   },
   {
     id: 'jdmt-feedback', brand: 'JDMT Information Technology Services', title: 'Customer Feedback Management System',
-    role: 'Full Stack & Shopify Developer Intern', type: 'Internship', categories: [categories[0]],
+    role: 'Full Stack Developer', type: 'Development project', categories: [categories[0]],
     overview: 'Tugon is a feedback system for collecting customer responses and reviewing store performance.',
     challenge: 'Help store teams collect, organize, and act on customer feedback across branches.',
     approach: 'Designed feedback management interfaces and connected them to the system workflows.',
