@@ -240,7 +240,9 @@ function Hero() {
     <section className="hero" id="home" tabIndex={-1}>
       <div className="shell hero-inner">
         <div className="hero-copy">
-          <h1 className="sr-only">{profile.name}</h1>
+          <h1>
+            I design clean, modern experiences that help brands <span>convert</span>, <span>connect</span>, and <span>grow</span>.
+          </h1>
           <div className="about-copy hero-enter">
             {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <ul className="chips">{profile.strengths.map((item) => <li key={item}>{item}</li>)}</ul>
