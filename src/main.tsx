@@ -181,7 +181,7 @@ function Marquee({ items, className, label }: {
 const portfolioMetrics = [
   { label: 'Client Satisfaction', value: 4.9, decimals: 1, suffix: '' },
   { label: 'Designs Created', value: 1000, decimals: 0, suffix: '+' },
-  { label: 'Web & System Projects Showcased', value: projects.filter((project) => project.categories.includes(categories[0])).length, decimals: 0, suffix: '' },
+  { label: 'Web & System Projects', value: projects.filter((project) => project.categories.includes(categories[0])).length, decimals: 0, suffix: '' },
 ]
 
 function PortfolioMetrics() {
@@ -253,8 +253,10 @@ function Hero() {
             <CvLink />
           </div>
         </div>
-        <Portrait hero />
-        <PortfolioMetrics />
+        <div className="hero-profile">
+          <Portrait hero />
+          <PortfolioMetrics />
+        </div>
         <div className="hero-footer">
           <a href="#services"><ArrowDown size={16} /> Scroll to explore</a>
           {profile.availability && <span className="availability"><i />{profile.availability}</span>}

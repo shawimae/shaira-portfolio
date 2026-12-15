@@ -114,7 +114,8 @@ section:focus { outline: none; }
 .hero-enter { animation: enter .65s .16s ease both; }
 .portrait-frame { position: relative; min-width: 0; padding: .65rem; border: 1px solid var(--control-line); background: var(--surface); }
 .portrait-frame.has-portrait { padding: 0; border: 0; background: transparent; box-shadow: none; }
-.hero-portrait { width: min(100%, 430px); justify-self: center; box-shadow: 0 0 55px #62e8dd0c, 0 24px 70px #0005; animation: enter .8s .17s both; }
+.hero-profile { width: min(100%, 430px); min-width: 0; justify-self: center; container-type: inline-size; }
+.hero-portrait { width: 100%; box-shadow: 0 0 55px #62e8dd0c, 0 24px 70px #0005; animation: enter .8s .17s both; }
 .portrait-plate { position: relative; isolation: isolate; background: #050911; }
 .has-portrait .portrait-plate { background: transparent; }
 .portrait-plate img { width: 100%; object-fit: cover; }
@@ -749,7 +750,7 @@ textarea { resize: vertical; }
   .nav-wrap nav .nav-contact { align-self: flex-start; margin-top: .5rem; }
   .hero-inner { grid-template-columns: 1fr; row-gap: 1.5rem; }
   .hero h1 { font-size: clamp(1.5rem, 6.4vw, 2.75rem); }
-  .hero-portrait { width: min(100%, 390px); }
+  .hero-profile { width: min(100%, 390px); }
   .float-label { left: -.45rem; }
   .hero-footer { margin-top: 0; }
   .about-grid, .niche-grid { grid-template-columns: 1fr; }
@@ -933,28 +934,29 @@ textarea { resize: vertical; }
 .lightbox-titleless .dialog-bar { justify-content: flex-end; }
 
 .portfolio-metrics {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .65rem;
-  margin: clamp(1.25rem, 3vw, 2.5rem) 0 0;
+  gap: .35rem;
+  margin: .75rem 0 0;
 }
 .portfolio-metric {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: .35rem;
-  padding: clamp(.75rem, 2vw, 1.3rem);
+  padding: .6rem .2rem;
+  text-align: center;
+  overflow-wrap: anywhere;
   border: 1px solid var(--line);
   border-radius: .8rem;
   background: linear-gradient(155deg, color-mix(in srgb, var(--aqua-wash) 65%, var(--panel)), var(--panel));
   transition: transform .25s ease, border-color .25s ease;
 }
-.portfolio-metric dt { color: var(--muted); font-size: clamp(.7rem, 1.5vw, .9rem); line-height: 1.3; }
+.portfolio-metric dt { color: var(--muted); font-size: clamp(.6875rem, 3cqw, .75rem); text-wrap: balance; line-height: 1.3; }
 .portfolio-metric dd {
   margin: 0;
   color: var(--aqua);
-  font: 700 clamp(1.4rem, 4vw, 2.65rem)/1 var(--display);
+  font: 700 clamp(1.05rem, 5.8cqw, 1.5rem)/1 var(--display);
   font-variant-numeric: tabular-nums;
 }
 .portfolio-metric:nth-child(2) dd { color: var(--pink); }
