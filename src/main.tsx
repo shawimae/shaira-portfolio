@@ -13,7 +13,7 @@ import './coquette.css'
 import './butter-pink.css'
 
 const showCredentials = document.documentElement.dataset.style === 'coquette'
-const navigation = [['home', 'Home'], ['work', 'Work'], ['about', 'About'], ['credentials', 'Credentials'], ['faq', 'FAQ']]
+const navigation = [['home', 'Home'], ['work', 'Work'], ['credentials', 'Credentials'], ['faq', 'FAQ']]
   .filter(([id]) => id !== 'credentials' || showCredentials)
 const marquee = ['Web Development', 'UI/UX Design', 'Creative Strategy', 'Shopify', 'WordPress', 'Digital Marketing', 'Business Analytics']
 const toolGroups = Object.keys(technologies) as (keyof typeof technologies)[]
@@ -240,8 +240,12 @@ function Hero() {
     <section className="hero" id="home" tabIndex={-1}>
       <div className="shell hero-inner">
         <div className="hero-copy">
-          <h1>{['Creative thinking.', 'Technical execution.', 'Meaningful impact.'].map((line, index) => <span className="headline-mask" key={line}><span className={index === 2 ? 'gradient-text' : ''} style={{ animationDelay: `${index * 85}ms` }}>{line}</span></span>)}</h1>
-          <p className="intro hero-enter">{profile.intro}</p>
+          <h1 className="sr-only">{profile.name}</h1>
+          <div className="about-copy hero-enter">
+            {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <ul className="chips">{profile.strengths.map((item) => <li key={item}>{item}</li>)}</ul>
+            <p className="about-education"><GraduationCap size={21} aria-hidden="true" />{profile.education.degree}</p>
+          </div>
           <div className="hero-actions hero-enter">
             <a className="button primary" href="#work" onPointerMove={magnetic} onPointerLeave={resetMagnet}>Explore My Work <ArrowUpRight size={19} /></a>
             <CvLink />
@@ -338,19 +342,6 @@ function Niches() {
           <p>{description}</p>
         </article>
       })}
-    </div>
-  </section>
-}
-
-function About() {
-  return <section className="section shell" id="about" tabIndex={-1}>
-    <div className="about-grid">
-      <div className="about-copy"><SectionTitle label="THE PERSON BEHIND THE WORK" title="A creative mind with a technical perspective." />
-        {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        <ul className="chips">{profile.strengths.map((item) => <li key={item}>{item}</li>)}</ul>
-        <p className="about-education"><GraduationCap size={21} aria-hidden="true" />{profile.education.degree}</p>
-      </div>
-      <Portrait />
     </div>
   </section>
 }
@@ -527,7 +518,6 @@ function App() {
       <Services />
       <Work openProject={setProject} />
       <Niches />
-      <About />
       <ClientFeedback openMedia={setMedia} />
       <Workflow />
       <Tools />

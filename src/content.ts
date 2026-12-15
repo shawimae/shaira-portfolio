@@ -42,7 +42,6 @@ export const profile = {
   featuredRoles: ['E-commerce Specialist', 'Full Stack Developer', 'Graphic Designer', 'Social Media Manager'],
   cv: '',
   availability: 'Open to opportunities',
-  intro: "I’m Shaira Mae S. Umayam, an IT professional with a background in Business Analytics. I build e-commerce sites, design interfaces, and create digital content.",
   about: [
     "I’m Shaira Mae S. Umayam, an Information Technology graduate specializing in Business Analytics. My work sits at the intersection of creativity, technology, and business strategy.",
     'From building responsive e-commerce websites and designing intuitive interfaces to developing digital campaigns and analyzing content performance, I enjoy turning ideas into practical, visually meaningful digital experiences.',
